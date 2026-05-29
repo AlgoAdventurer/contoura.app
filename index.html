@@ -4,15 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contoura — Your Orienteering Performance Hub</title>
-  <meta name="description" content="Contoura is the all-in-one performance platform for orienteers. Track training, analyse competitions, plan races, and grow over every season." />
+  <meta name="description" content="Contoura is the performance platform for orienteers. Track training, analyse competitions, and grow over every season. Now in beta." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* ─── Reset ─────────────────────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    /* ─── Tokens — Obsidian palette ─────────────────────────────────────── */
     :root {
       --ink:        #0c0c0d;
       --ink-1:      #111113;
@@ -29,7 +27,6 @@
       --r:          14px;
       --r-sm:       8px;
     }
-    /* ─── Base ───────────────────────────────────────────────────────────── */
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--ink);
@@ -46,7 +43,8 @@
     p  { color: var(--muted); }
     .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
     .section { padding: 96px 0; }
-    /* ─── Nav ────────────────────────────────────────────────────────────── */
+
+    /* ─── Nav ──────────────────────────────────────────────────────── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 50;
       background: rgba(12,12,13,.80);
@@ -57,17 +55,10 @@
       display: flex; align-items: center; justify-content: space-between;
       max-width: 1040px; margin: 0 auto; padding: .8rem 1.5rem;
     }
-    .logo {
-      font-size: 1.15rem; font-weight: 800;
-      color: var(--text); letter-spacing: -.05em;
-    }
+    .logo { font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -.05em; }
     .logo span { color: var(--spark); }
     .nav-right { display: flex; align-items: center; gap: .75rem; }
-    .nav-link {
-      font-size: .82rem; color: var(--muted);
-      transition: color .18s;
-      display: none;
-    }
+    .nav-link { font-size: .82rem; color: var(--muted); transition: color .18s; display: none; }
     @media(min-width:640px){ .nav-link { display: block; } }
     .nav-link:hover { color: var(--text); }
     .btn-nav {
@@ -78,17 +69,15 @@
       transition: opacity .15s;
     }
     .btn-nav:hover { opacity: .88; }
-    /* ─── Hero ───────────────────────────────────────────────────────────── */
-    .hero {
-      padding: 148px 0 88px;
-    }
+
+    /* ─── Hero ─────────────────────────────────────────────────────── */
+    .hero { padding: 148px 0 88px; }
     .hero-inner {
       display: grid;
       grid-template-columns: 1fr 380px;
       gap: 4rem;
       align-items: center;
     }
-    /* badge */
     .badge {
       display: inline-flex; align-items: center; gap: .45rem;
       background: var(--spark-dim);
@@ -100,8 +89,13 @@
       margin-bottom: 1.4rem;
     }
     .badge-dot {
-      width: 5px; height: 5px; border-radius: 50%;
+      width: 6px; height: 6px; border-radius: 50%;
       background: var(--spark); flex-shrink: 0;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(.75); }
     }
     .hero h1 { color: var(--text); margin-bottom: 1.2rem; }
     .hero h1 em { font-style: normal; color: var(--spark); }
@@ -132,7 +126,6 @@
       transition: border-color .18s, color .18s;
     }
     .btn-ghost:hover { border-color: rgba(255,255,255,.2); color: var(--text); }
-    /* hero notice */
     .hero-note {
       display: flex; align-items: center; gap: .5rem;
       margin-top: 1.5rem;
@@ -144,7 +137,7 @@
       background: var(--dim);
     }
 
-    /* ─── Laptop mockup ───────────────────────────────────────────── */
+    /* ─── Laptop mockup ─────────────────────────────────────────────── */
     .mock-shell {
       position: relative;
       display: flex;
@@ -152,52 +145,26 @@
       align-items: center;
       overflow: visible;
     }
-
-    /* green ambient glow behind the laptop */
     .mock-shell::before {
       content: '';
       position: absolute;
-      top: 50%;
-      left: 50%;
+      top: 50%; left: 50%;
       transform: translate(-45%, -50%);
-      width: 820px;
-      height: 480px;
+      width: 820px; height: 480px;
       border-radius: 50%;
-      background: radial-gradient(
-        ellipse,
-        rgba(110,229,122,0.12) 0%,
-        rgba(110,229,122,0.05) 40%,
-        transparent 72%
-      );
-      pointer-events: none;
-      z-index: 0;
+      background: radial-gradient(ellipse, rgba(110,229,122,0.12) 0%, rgba(110,229,122,0.05) 40%, transparent 72%);
+      pointer-events: none; z-index: 0;
     }
-
     .laptop-mockup {
-      /* larger than before */
-      width: 155%;
-      max-width: none;
-      height: auto;
+      width: 155%; max-width: none; height: auto;
       transform: translate(6%, 4%);
-      position: relative;
-      z-index: 1;
-
-      /* depth shadow */
-      filter:
-        drop-shadow(0 60px 120px rgba(0,0,0,.9))
-        drop-shadow(0 0 80px rgba(110,229,122,.10));
+      position: relative; z-index: 1;
+      filter: drop-shadow(0 60px 120px rgba(0,0,0,.9)) drop-shadow(0 0 80px rgba(110,229,122,.10));
     }
 
-    /* ─── Divider strip ──────────────────────────────────────────────────── */
-    .divider-strip {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .strip-inner {
-      display: flex; justify-content: center;
-      flex-wrap: wrap; gap: 0;
-      padding: 0;
-    }
+    /* ─── Divider strip ─────────────────────────────────────────────── */
+    .divider-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .strip-inner { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; padding: 0; }
     .strip-item {
       flex: 1; min-width: 140px;
       text-align: center;
@@ -205,13 +172,11 @@
       border-right: 1px solid var(--line);
     }
     .strip-item:last-child { border-right: none; }
-    .strip-num {
-      font-size: 2rem; font-weight: 800; color: var(--text);
-      letter-spacing: -.05em; line-height: 1;
-    }
+    .strip-num { font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -.05em; line-height: 1; }
     .strip-num em { font-style: normal; color: var(--spark); }
     .strip-lbl { font-size: .75rem; color: var(--muted); margin-top: .35rem; }
-    /* ─── Features ───────────────────────────────────────────────────────── */
+
+    /* ─── Features ──────────────────────────────────────────────────── */
     .feat-head { margin-bottom: 3rem; }
     .feat-head h2 { color: var(--text); margin-bottom: .65rem; }
     .feat-head p { max-width: 480px; font-size: .97rem; }
@@ -224,76 +189,58 @@
       border-radius: var(--r);
       overflow: hidden;
     }
-    .feat-cell {
-      background: var(--ink-1);
-      padding: 1.75rem 1.5rem;
-      transition: background .2s;
-    }
+    .feat-cell { background: var(--ink-1); padding: 1.75rem 1.5rem; transition: background .2s; }
     .feat-cell:hover { background: var(--ink-2); }
-    .feat-num {
-      font-size: .68rem; font-weight: 700;
-      color: var(--spark); letter-spacing: .06em;
-      margin-bottom: .9rem; font-family: 'Inter', monospace;
-    }
+    .feat-num { font-size: .68rem; font-weight: 700; color: var(--spark); letter-spacing: .06em; margin-bottom: .9rem; }
     .feat-cell h3 { color: var(--text); margin-bottom: .45rem; }
     .feat-cell p  { font-size: .84rem; line-height: 1.6; }
-    /* ─── How it works ───────────────────────────────────────────────────── */
-    .steps-wrap {
-      border: 1px solid var(--line);
+
+    /* ─── Beta section ─────────────────────────────────────────────── */
+    .beta-wrap {
+      border: 1px solid var(--spark-line);
       border-radius: var(--r);
-      overflow: hidden;
-    }
-    .steps-head {
-      padding: 1.75rem 2rem 0;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 1.25rem;
-      background: var(--ink-1);
-    }
-    .steps-head h2 { color: var(--text); font-size: 1.15rem; }
-    .steps-body {
+      background: var(--spark-dim);
+      padding: 3rem;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      background: var(--line);
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
     }
-    .step {
-      background: var(--ink-1);
-      padding: 1.5rem;
+    .beta-label {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .72rem; font-weight: 700; color: var(--spark);
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 1rem;
     }
-    .step-n {
-      font-size: .65rem; font-weight: 700;
-      color: var(--spark); letter-spacing: .08em;
-      margin-bottom: .75rem;
+    .beta-label-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--spark);
+      animation: pulse 2s ease-in-out infinite;
     }
-    .step h3 { font-size: .9rem; color: var(--text); margin-bottom: .4rem; }
-    .step p  { font-size: .8rem; line-height: 1.55; }
-    /* ─── Testimonials ───────────────────────────────────────────────────── */
-    .testi-head { margin-bottom: 2.5rem; }
-    .testi-head h2 { color: var(--text); }
-    .testi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
+    .beta-wrap h2 { color: var(--text); margin-bottom: .75rem; font-size: clamp(1.3rem, 2.5vw, 1.75rem); }
+    .beta-wrap p { font-size: .97rem; line-height: 1.7; max-width: 520px; }
+    .beta-stats {
+      display: flex; flex-direction: column; gap: .75rem;
+      min-width: 180px;
     }
-    .testi {
-      background: var(--ink-1);
-      border: 1px solid var(--line);
-      border-radius: var(--r);
-      padding: 1.5rem;
+    .beta-stat {
+      background: rgba(12,12,13,.5);
+      border: 1px solid var(--spark-line);
+      border-radius: var(--r-sm);
+      padding: 1rem 1.25rem;
+      text-align: center;
     }
-    .testi-stars { color: #c9a55a; font-size: .8rem; letter-spacing: .06em; margin-bottom: .9rem; }
-    .testi-quote { font-size: .88rem; color: #c8c7c0; line-height: 1.65; margin-bottom: 1.1rem; }
-    .testi-author { display: flex; align-items: center; gap: .65rem; }
-    .testi-av {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: var(--ink-2); border: 1px solid var(--line-mid);
-      display: flex; align-items: center; justify-content: center;
-      font-size: .65rem; font-weight: 700; color: var(--spark);
-      flex-shrink: 0;
+    .beta-stat-val {
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--spark); letter-spacing: -.04em; line-height: 1;
     }
-    .testi-name { font-size: .8rem; font-weight: 600; color: var(--text); }
-    .testi-club { font-size: .72rem; color: var(--muted); }
-    /* ─── Waitlist section ───────────────────────────────────────────────── */
+    .beta-stat-lbl { font-size: .72rem; color: var(--muted); margin-top: .3rem; }
+    @media (max-width: 700px) {
+      .beta-wrap { grid-template-columns: 1fr; gap: 1.75rem; padding: 1.75rem; }
+      .beta-stats { flex-direction: row; }
+    }
+
+    /* ─── Waitlist section ──────────────────────────────────────────── */
     .waitlist-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -309,7 +256,6 @@
       background: var(--spark); margin-top: .5rem; flex-shrink: 0;
     }
     .proof-text { font-size: .84rem; color: var(--muted); line-height: 1.5; }
-    /* form */
     .form-card {
       background: var(--ink-1);
       border: 1px solid var(--line-mid);
@@ -366,10 +312,7 @@
     }
     .btn-submit:hover { opacity: .88; transform: translateY(-1px); }
     .f-consent { margin-bottom: .75rem; }
-    .consent-label {
-      display: flex; align-items: flex-start; gap: .6rem;
-      cursor: pointer;
-    }
+    .consent-label { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
     .consent-label input[type="checkbox"] {
       appearance: none; -webkit-appearance: none;
       width: 16px; height: 16px; min-width: 16px;
@@ -390,26 +333,15 @@
     .consent-label input[type="checkbox"]:focus-visible {
       outline: 2px solid rgba(110,229,122,.4); outline-offset: 2px;
     }
-    .consent-label span {
-      font-size: .75rem; color: var(--muted); line-height: 1.5;
-    }
-    .consent-label span a {
-      color: var(--spark); text-decoration: underline; text-underline-offset: 2px;
-    }
-    .form-fine {
-      text-align: center;
-      font-size: .7rem; color: var(--dim);
-      margin-top: .75rem;
-    }
-    /* success */
+    .consent-label span { font-size: .75rem; color: var(--muted); line-height: 1.5; }
+    .consent-label span a { color: var(--spark); text-decoration: underline; text-underline-offset: 2px; }
+    .form-fine { text-align: center; font-size: .7rem; color: var(--dim); margin-top: .75rem; }
     #form-success { display: none; text-align: center; padding: 1.5rem 0; }
     #form-success h3 { font-size: 1.1rem; color: var(--spark); margin-bottom: .5rem; }
     #form-success p  { font-size: .88rem; }
-    /* ─── Footer ─────────────────────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 2.5rem 0;
-    }
+
+    /* ─── Footer ────────────────────────────────────────────────────── */
+    footer { border-top: 1px solid var(--line); padding: 2.5rem 0; }
     .foot-inner {
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 1rem;
@@ -421,64 +353,61 @@
     .foot-links a { font-size: .78rem; color: var(--muted); transition: color .15s; }
     .foot-links a:hover { color: var(--text); }
     .foot-copy { font-size: .74rem; color: var(--dim); }
-    /* ─── Responsive ─────────────────────────────────────────────────────── */
+
+    /* ─── Responsive ────────────────────────────────────────────────── */
     @media (max-width: 860px) {
       .hero-inner    { grid-template-columns: 1fr; }
       .mock-shell    { display: none; }
       .hero          { padding: 120px 0 64px; }
       .feat-grid     { grid-template-columns: 1fr 1fr; }
-      .steps-body    { grid-template-columns: 1fr 1fr; }
-      .testi-grid    { grid-template-columns: 1fr; }
       .waitlist-inner{ grid-template-columns: 1fr; gap: 2.5rem; }
     }
     @media (max-width: 560px) {
       .feat-grid  { grid-template-columns: 1fr; }
-      .steps-body { grid-template-columns: 1fr; }
       .f-row      { grid-template-columns: 1fr; }
       .strip-item { min-width: 100px; }
     }
   </style>
 </head>
 <body>
-<!-- ── NAV ──────────────────────────────────────────────────────────────── -->
+<!-- ── NAV ──────────────────────────────────────────────────────────── -->
 <nav>
   <div class="nav-inner">
     <a href="#" class="logo">Contoura<span>.</span></a>
     <div class="nav-right">
       <a href="#features" class="nav-link">Features</a>
-      <a href="#waitlist" class="btn-nav">Join Waitlist</a>
+      <a href="#waitlist" class="btn-nav">Get Early Access</a>
     </div>
   </div>
 </nav>
-<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
+<!-- ── HERO ──────────────────────────────────────────────────────────── -->
 <section class="hero">
   <div class="wrap">
     <div class="hero-inner">
       <div>
         <div class="badge">
           <span class="badge-dot"></span>
-          Waitlist open
+          Beta — Now live
         </div>
         <h1>Train smarter.<br/><em>Race sharper.</em></h1>
         <p class="hero-sub">
-          Contoura is the all-in-one performance platform for orienteers —
-          log every training session, analyse your competition results with
-          deep statistics, and track your growth over every season.
+          Contoura is the performance platform built for orienteers.
+          A group of early athletes are already training and racing with it —
+          the full launch is coming soon.
         </p>
         <div class="hero-cta">
-          <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+          <a href="#waitlist" class="btn-primary">Get Early Access</a>
           <a href="#features" class="btn-ghost">See Features</a>
         </div>
-        <p class="hero-note">No app required during beta — we'll reach out personally.</p>
+        <p class="hero-note">No commitment — we'll reach out when your spot is ready.</p>
       </div>
-      <!-- laptop mockup image -->
       <div class="mock-shell">
         <img src="laptop-mockup_transparent.png" alt="Contoura Web App on laptop" class="laptop-mockup" />
       </div>
     </div>
   </div>
 </section>
-<!-- ── STRIP ─────────────────────────────────────────────────────────────── -->
+<!-- ── STRIP ──────────────────────────────────────────────────────────── -->
 <div class="divider-strip">
   <div class="strip-inner wrap">
     <div class="strip-item">
@@ -499,7 +428,7 @@
     </div>
   </div>
 </div>
-<!-- ── FEATURES ──────────────────────────────────────────────────────────── -->
+<!-- ── FEATURES ───────────────────────────────────────────────────────── -->
 <section class="section" id="features">
   <div class="wrap">
     <div class="feat-head">
@@ -525,7 +454,7 @@
       <div class="feat-cell">
         <div class="feat-num">04</div>
         <h3>Statistics Dashboard</h3>
-        <p>Monthly distance trends, rating developments, ranking progressions, training streaks — visualised and updated automatically, no manual work.</p>
+        <p>Monthly distance trends, rating developments, ranking progressions, training streaks — visualised and updated automatically.</p>
       </div>
       <div class="feat-cell">
         <div class="feat-num">05</div>
@@ -540,46 +469,44 @@
     </div>
   </div>
 </section>
-<!-- ── HOW IT WORKS ───────────────────────────────────────────────────────── -->
-<section class="section" style="padding-top:0">
+<!-- ── BETA ───────────────────────────────────────────────────────────── -->
+<section class="section" id="beta" style="padding-top:0">
   <div class="wrap">
-    <div class="steps-wrap">
-      <div class="steps-head">
-        <h2>How it works</h2>
+    <div class="beta-wrap">
+      <div>
+        <div class="beta-label">
+          <span class="beta-label-dot"></span>
+          Beta — Live now
+        </div>
+        <h2>Early athletes are already on the platform.</h2>
+        <p>
+          A group of orienteers is actively training and racing with Contoura right now.
+          There are still spots available — and the full launch is just a few weeks away.
+          Sign up below and we'll reach out personally with your invite.
+        </p>
       </div>
-      <div class="steps-body">
-        <div class="step">
-          <div class="step-n">STEP 01</div>
-          <h3>Log your training</h3>
-          <p>Add sessions, rate them across 7 dimensions, and attach GPS track links for instant review.</p>
+      <div class="beta-stats">
+        <div class="beta-stat">
+          <div class="beta-stat-val">Beta</div>
+          <div class="beta-stat-lbl">Live & running</div>
         </div>
-        <div class="step">
-          <div class="step-n">STEP 02</div>
-          <h3>Prepare your race</h3>
-          <p>Define goals, upload course documents, and build a structured pre-race plan.</p>
-        </div>
-        <div class="step">
-          <div class="step-n">STEP 03</div>
-          <h3>Analyse your result</h3>
-          <p>Import competition results and get 30+ automatically computed performance metrics and split analysis.</p>
-        </div>
-        <div class="step">
-          <div class="step-n">STEP 04</div>
-          <h3>Track your progress</h3>
-          <p>Watch trends develop, spot patterns, and turn every race into a concrete learning opportunity.</p>
+        <div class="beta-stat">
+          <div class="beta-stat-val">Soon</div>
+          <div class="beta-stat-lbl">Open for everyone</div>
         </div>
       </div>
     </div>
   </div>
 </section>
-<!-- ── WAITLIST ───────────────────────────────────────────────────────────── -->
-<section class="section" id="waitlist">
+<!-- ── WAITLIST ────────────────────────────────────────────────────────── -->
+<section class="section" id="waitlist" style="padding-top:0">
   <div class="wrap">
     <div class="waitlist-inner">
       <div class="waitlist-left">
-        <h2>Join the waitlist.</h2>
+        <h2>Get early access.</h2>
         <p>
-          Contoura is in closed beta. Join the waitlist and we'll reach out personally when your spot is ready — and probably ask for your feedback first.
+          Contoura is in closed beta. Early athletes are already using it — the full launch is close.
+          Sign up and we'll reach out personally when your spot is ready.
         </p>
         <div class="waitlist-proof">
           <div class="proof-item">
@@ -596,13 +523,13 @@
           </div>
           <div class="proof-item">
             <div class="proof-dot"></div>
-            <div class="proof-text">No generic fitness app — built specifically for orienteers, by an orienteer</div>
+            <div class="proof-text">Built specifically for orienteers, by an orienteer</div>
           </div>
         </div>
       </div>
       <div>
         <div class="form-card">
-          <div class="form-title">Waitlist</div>
+          <div class="form-title">Early Access</div>
           <form id="onboarding-form"
                 action="https://formspree.io/f/xojrdgpg"
                 method="POST">
@@ -640,19 +567,19 @@
                 </select>
               </div>
             </div>
-            <input type="hidden" name="_subject" value="New Contoura Waitlist Signup" />
+            <input type="hidden" name="_subject" value="New Contoura Early Access Signup" />
             <div class="f-consent">
               <label class="consent-label">
                 <input type="checkbox" name="consent" required />
                 <span>I have read and agree to the <a href="terms-of-service.html" target="_blank">Terms of Service</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.</span>
               </label>
             </div>
-            <button type="submit" class="btn-submit">Join the Waitlist →</button>
+            <button type="submit" class="btn-submit">Request Access →</button>
             <p class="form-fine">No spam. We'll only contact you about Contoura.</p>
           </form>
           <div id="form-success">
             <div style="font-size:1.8rem;margin-bottom:.75rem">✦</div>
-            <h3>You're on the waitlist.</h3>
+            <h3>You're on the list.</h3>
             <p>We'll be in touch soon. Spread the word to your club.</p>
           </div>
         </div>
@@ -660,22 +587,14 @@
     </div>
   </div>
 </section>
-<!-- ── CONTACT ────────────────────────────────────────────────────────────── -->
-<section class="section" id="contact" style="padding-top:0">
-  <div class="wrap" style="text-align:center;max-width:560px;">
-    <h2 style="margin-bottom:.75rem">Get in touch.</h2>
-    <p style="margin-bottom:2rem;font-size:1rem;line-height:1.7">Questions or feedback?</p>
-    <a href="mailto:hello@contoura.app" class="btn-primary">hello@contoura.app</a>
-  </div>
-</section>
-<!-- ── FOOTER ─────────────────────────────────────────────────────────────── -->
+<!-- ── FOOTER ─────────────────────────────────────────────────────────── -->
 <footer>
   <div class="foot-inner">
     <div class="foot-logo">Contoura<span>.</span></div>
     <div class="foot-links">
       <a href="#features">Features</a>
-      <a href="#waitlist">Waitlist</a>
-      <a href="#contact">Contact</a>
+      <a href="#waitlist">Early Access</a>
+      <a href="mailto:hello@contoura.app">Contact</a>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="terms-of-service.html">Terms of Service</a>
     </div>
