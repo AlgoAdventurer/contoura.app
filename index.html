@@ -379,6 +379,7 @@
       .foot-inner { flex-direction: column; align-items: flex-start; }
     }
 
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 4px; }
     /* ─── Scroll reveal ────────────────────────────────────────────── */
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
     .reveal.in { opacity: 1; transform: none; }
@@ -408,6 +409,7 @@
   </div>
 </nav>
 
+<main>
 <!-- ── HERO ────────────────────────────────────────────────────────── -->
 <section class="hero" id="top">
   <div class="hero-glow"></div>
@@ -777,7 +779,7 @@
             <button type="submit" class="btn-submit">Request Access →</button>
             <p class="form-fine">No spam. We'll only contact you about Contoura.</p>
           </form>
-          <div id="form-success">
+          <div id="form-success" role="status" aria-live="polite">
             <div class="mark">✦</div>
             <h3>You're on the list.</h3>
             <p>We'll be in touch soon. Spread the word to your club.</p>
@@ -815,6 +817,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <!-- ── FOOTER ──────────────────────────────────────────────────────── -->
 <footer>
@@ -834,19 +837,31 @@
 </footer>
 
 <script>
-  /* Waitlist form — unchanged behaviour */
+  /* Waitlist form — honeypot short-circuit, timeout & double-submit guard */
   const form = document.getElementById('onboarding-form');
   const success = document.getElementById('form-success');
+  let submitting = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitting) return;
     const btn = form.querySelector('.btn-submit');
+    const fd = new FormData(form);
+    if (String(fd.get('_gotcha') || '').trim()) {
+      form.style.display = 'none';
+      success.style.display = 'block';
+      return;
+    }
+    submitting = true;
     btn.textContent = 'Sending…';
     btn.disabled = true;
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
     try {
       const res = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
+        body: fd,
+        headers: { 'Accept': 'application/json' },
+        signal: controller ? controller.signal : undefined
       });
       if (res.ok) {
         form.style.display = 'none';
@@ -855,9 +870,14 @@
         btn.textContent = 'Something went wrong — try again';
         btn.disabled = false;
       }
-    } catch {
-      btn.textContent = 'Something went wrong — try again';
+    } catch (err) {
+      btn.textContent = err && err.name === 'AbortError'
+        ? 'Request timed out — try again'
+        : 'Something went wrong — try again';
       btn.disabled = false;
+    } finally {
+      if (timer !== null) clearTimeout(timer);
+      submitting = false;
     }
   });
 
@@ -921,6 +941,8 @@
       });
     }, { threshold: 0.6 });
     counters.forEach(el => cio.observe(el));
+  } else {
+    counters.forEach(el => setCount(el, (el.dataset.count || '0') + (el.dataset.suffix || '')));
   }
 </script>
 </body>

@@ -100,6 +100,8 @@
     .foot-links a { font-size: .78rem; color: var(--muted); text-decoration: none; transition: color .15s; }
     .foot-links a:hover, .foot-links a[aria-current="page"] { color: var(--text); }
     .foot-copy { font-size: .74rem; color: var(--muted); width: 100%; }
+    a:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 4px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media (max-width: 600px) { .section { padding: 1.25rem 1.125rem; } }
   </style>
 </head>
@@ -110,6 +112,7 @@
     <a href="index.html" class="nav-back">← Back</a>
   </div>
 </nav>
+<main>
 <div class="page-header">
   <span class="badge">Legal</span>
   <h1>Privacy Policy</h1>
@@ -137,7 +140,7 @@
   <div class="section">
     <h2><span class="num">3</span> Third-party services</h2>
     <ul>
-      <li><strong class="label">Formspree</strong> (USA) — processes your form submission and forwards it to us. <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Formspree Privacy Policy</a>.</li>
+      <li><strong class="label">Formspree</strong> (USA) — processes your form submission and forwards it to us. <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Formspree Privacy Policy</a>.</li>
       <li><strong class="label">Google Fonts</strong> (USA) — delivers the Inter typeface. Your IP address is sent to Google on page load.</li>
       <li><strong class="label">GitHub Pages &amp; Cloudflare</strong> (USA) — host and deliver this website. Standard server logs (IP address, browser, request) apply.</li>
     </ul>
@@ -151,10 +154,11 @@
 
   <div class="section">
     <h2><span class="num">5</span> Your rights</h2>
-    <p>Under Swiss nDSG and EU GDPR you have the right to access, correct, or delete your data, and to withdraw consent at any time. Contact <a href="mailto:privacy@contoura.app">privacy@contoura.app</a>. You may also lodge a complaint with the Swiss supervisory authority (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener">EDÖB</a>) or your local EU data protection authority.</p>
+    <p>Under Swiss nDSG and EU GDPR you have the right to access, correct, or delete your data, and to withdraw consent at any time. Contact <a href="mailto:privacy@contoura.app">privacy@contoura.app</a>. You may also lodge a complaint with the Swiss supervisory authority (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener noreferrer">EDÖB</a>) or your local EU data protection authority.</p>
   </div>
 
 </div>
+</main>
 <footer>
   <div class="foot-inner">
     <a href="index.html" class="foot-logo">Contoura<span>.</span></a>

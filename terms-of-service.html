@@ -100,6 +100,8 @@
     .foot-links a { font-size: .78rem; color: var(--muted); text-decoration: none; transition: color .15s; }
     .foot-links a:hover, .foot-links a[aria-current="page"] { color: var(--text); }
     .foot-copy { font-size: .74rem; color: var(--muted); width: 100%; }
+    a:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 4px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media (max-width: 600px) { .section { padding: 1.25rem 1.125rem; } }
   </style>
 </head>
@@ -110,6 +112,7 @@
     <a href="index.html" class="nav-back">← Back</a>
   </div>
 </nav>
+<main>
 <div class="page-header">
   <span class="badge">Legal</span>
   <h1>Terms of Service</h1>
@@ -144,6 +147,7 @@
   </div>
 
 </div>
+</main>
 <footer>
   <div class="foot-inner">
     <a href="index.html" class="foot-logo">Contoura<span>.</span></a>
