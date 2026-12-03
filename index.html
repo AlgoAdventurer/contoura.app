@@ -767,10 +767,11 @@
               </div>
             </div>
             <input type="hidden" name="_subject" value="New Contoura Early Access Signup" />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true" />
             <div class="f-consent">
               <label class="consent-label">
                 <input type="checkbox" name="consent" required />
-                <span>I have read and agree to the <a href="terms-of-service.html" target="_blank">Terms of Service</a> and <a href="privacy-policy.html" target="_blank">Privacy Policy</a>.</span>
+                <span>I have read and agree to the <a href="terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
               </label>
             </div>
             <button type="submit" class="btn-submit">Request Access →</button>
@@ -894,16 +895,21 @@
 
   /* Count-up for numeric stats */
   const counters = document.querySelectorAll('[data-count]');
+  const setCount = (el, text) => {
+    const em = document.createElement('em');
+    em.textContent = text;
+    el.replaceChildren(em);
+  };
   const animateCount = (el) => {
     const target = parseInt(el.dataset.count, 10);
     const suffix = el.dataset.suffix || '';
-    if (reduce) { el.innerHTML = '<em>' + target + suffix + '</em>'; return; }
+    if (reduce) { setCount(el, target + suffix); return; }
     const dur = 1100; const start = performance.now();
     const tick = (now) => {
       const p = Math.min((now - start) / dur, 1);
       const eased = 1 - Math.pow(1 - p, 3);
       const val = Math.round(eased * target);
-      el.innerHTML = '<em>' + val + suffix + '</em>';
+      setCount(el, val + suffix);
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
