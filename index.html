@@ -986,6 +986,7 @@
     progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('pageshow', onScroll);
   onScroll();
 
   /* Respect reduced motion */
@@ -1004,8 +1005,23 @@
           io.unobserve(el);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0.01, rootMargin: '0px' });
+    const revealVisibleNow = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (!vh) return;
+      revealEls.forEach(el => {
+        if (el.classList.contains('in') || typeof el.getBoundingClientRect !== 'function') return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) {
+          el.classList.add('in');
+          io.unobserve(el);
+        }
+      });
+    };
     revealEls.forEach(el => io.observe(el));
+    revealVisibleNow();
+    window.addEventListener('hashchange', revealVisibleNow);
+    window.addEventListener('pageshow', revealVisibleNow);
   }
 
   /* Count-up for numeric stats */
@@ -1035,7 +1051,7 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) { animateCount(entry.target); cio.unobserve(entry.target); }
       });
-    }, { threshold: 0.6 });
+    }, { threshold: 0.2 });
     counters.forEach(el => cio.observe(el));
   } else {
     counters.forEach(el => setCount(el, (el.dataset.count || '0') + (el.dataset.suffix || '')));

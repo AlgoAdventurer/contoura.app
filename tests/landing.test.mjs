@@ -314,5 +314,13 @@ describe('index.html inline script behavior (form, honeypot, errors, fallback co
     assert.equal(env.form.style.display, 'none')
     assert.equal(env.success.style.display, 'block')
     assert.equal(env.success.focused, true)
+
+    // Verify low-threshold reveal & counter observers + hashchange/pageshow reveal & scroll guards
+    const idxHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+    assert.match(idxHtml, /threshold:\s*0\.01,\s*rootMargin:\s*'0px'/)
+    assert.match(idxHtml, /threshold:\s*0\.2\s*\}/)
+    assert.match(idxHtml, /addEventListener\('hashchange',\s*revealVisibleNow\)/)
+    assert.match(idxHtml, /addEventListener\('pageshow',\s*revealVisibleNow\)/)
+    assert.match(idxHtml, /addEventListener\('pageshow',\s*onScroll\)/)
   })
 })
