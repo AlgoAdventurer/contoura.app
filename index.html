@@ -897,6 +897,7 @@
       return;
     }
     submitting = true;
+    if (typeof form.setAttribute === 'function') form.setAttribute('aria-busy', 'true');
     btn.textContent = 'Sending…';
     btn.disabled = true;
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -925,6 +926,7 @@
       btn.disabled = false;
     } finally {
       if (timer !== null) clearTimeout(timer);
+      if (typeof form.removeAttribute === 'function') form.removeAttribute('aria-busy');
       submitting = false;
     }
   });
@@ -942,7 +944,7 @@
   onScroll();
 
   /* Respect reduced motion */
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* Scroll reveal */
   const revealEls = document.querySelectorAll('.reveal');

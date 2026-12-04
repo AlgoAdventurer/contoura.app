@@ -124,6 +124,13 @@ describe('index.html inline script behavior (form, honeypot, errors, fallback co
     const form = {
       action: 'https://formspree.io/f/xojrdgpg',
       style: { display: '' },
+      attrs: {},
+      setAttribute(k, v) {
+        this.attrs[k] = String(v)
+      },
+      removeAttribute(k) {
+        delete this.attrs[k]
+      },
       addEventListener(type, fn) {
         listeners[type] = fn
       },
@@ -264,8 +271,10 @@ describe('index.html inline script behavior (form, honeypot, errors, fallback co
     const p2 = env.listeners.submit({ preventDefault() {} })
     assert.equal(fetchCalls, before + 1)
     assert.equal(env.btn.disabled, true)
+    assert.equal(env.form.attrs['aria-busy'], 'true')
     releaseSlow()
     await Promise.all([p1, p2])
+    assert.equal(env.form.attrs['aria-busy'], undefined)
     assert.equal(env.form.style.display, 'none')
     assert.equal(env.success.style.display, 'block')
     assert.equal(env.success.focused, true)
