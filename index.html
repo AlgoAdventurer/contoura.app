@@ -830,13 +830,13 @@
             <input type="hidden" name="_subject" value="New Contoura Early Access Signup" />
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true" />
             <div class="f-consent">
-              <label class="consent-label">
-                <input type="checkbox" name="consent" required />
+              <label class="consent-label" for="consent">
+                <input type="checkbox" id="consent" name="consent" required />
                 <span>I have read and agree to the <a href="terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
               </label>
             </div>
             <button type="submit" class="btn-submit">Request Access →</button>
-            <p id="form-error" class="form-error" role="alert" aria-live="assertive" hidden></p>
+            <div role="alert" aria-live="assertive" aria-atomic="true"><p id="form-error" class="form-error" hidden></p></div>
             <p class="form-fine">No spam. We'll only contact you about Contoura.</p>
           </form>
           <div id="form-success" role="status" aria-live="polite" tabindex="-1">
@@ -913,7 +913,24 @@
     success.style.display = 'block';
     if (typeof success.focus === 'function') success.focus();
   };
-  form.addEventListener('input', () => setFormError(''));
+  const clearFieldError = (ev) => {
+    setFormError('');
+    const t = ev && ev.target;
+    if (t && typeof t.removeAttribute === 'function' && t.getAttribute && t.getAttribute('aria-invalid') === 'true') {
+      t.removeAttribute('aria-invalid');
+      t.removeAttribute('aria-describedby');
+    }
+  };
+  form.addEventListener('input', clearFieldError);
+  form.addEventListener('change', clearFieldError);
+  form.addEventListener('invalid', (ev) => {
+    const t = ev && ev.target;
+    if (t && typeof t.setAttribute === 'function') {
+      t.setAttribute('aria-invalid', 'true');
+      t.setAttribute('aria-describedby', 'form-error');
+    }
+    setFormError('Please complete all required fields before requesting access.');
+  }, true);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (submitting) return;

@@ -126,6 +126,8 @@ describe('WCAG AA color contrast compliance', () => {
     assert.match(html, /id="form-success"[^>]*tabindex="-1"/)
     assert.match(html, /@media\s*\(forced-colors:\s*active\)[\s\S]*\.consent-label input\[type="checkbox"\][\s\S]*appearance:\s*auto/)
     assert.match(html, /@media\s*\(forced-colors:\s*active\)[\s\S]*\.more-ico svg\s*\{\s*stroke:\s*CanvasText;/)
+    assert.match(html, /<label class="consent-label" for="consent">[\s\S]*<input type="checkbox" id="consent" name="consent" required \/>/)
+    assert.match(html, /<div role="alert" aria-live="assertive" aria-atomic="true"><p id="form-error" class="form-error" hidden><\/p><\/div>/)
   })
 })
 
@@ -267,10 +269,30 @@ describe('index.html inline script behavior (form, honeypot, errors, fallback co
     assert.equal(env.btn.textContent, 'Request Access →')
     assert.equal(env.btn.disabled, false)
 
-    // Typing clears #form-error
-    env.listeners.input()
+    // Typing clears #form-error and resets aria-invalid/aria-describedby on invalid fields
+    const mockField = {
+      attrs: {},
+      setAttribute(k, v) { this.attrs[k] = String(v) },
+      getAttribute(k) { return this.attrs[k] ?? null },
+      removeAttribute(k) { delete this.attrs[k] },
+    }
+    env.listeners.invalid({ target: mockField })
+    assert.equal(mockField.attrs['aria-invalid'], 'true')
+    assert.equal(mockField.attrs['aria-describedby'], 'form-error')
+    assert.equal(env.formError.hidden, false)
+    assert.match(env.formError.textContent, /required fields/i)
+
+    env.listeners.input({ target: mockField })
+    assert.equal(mockField.attrs['aria-invalid'], undefined)
+    assert.equal(mockField.attrs['aria-describedby'], undefined)
     assert.equal(env.formError.hidden, true)
     assert.equal(env.formError.textContent, '')
+
+    // Select/checkbox change also clears #form-error and aria-invalid
+    env.listeners.invalid({ target: mockField })
+    env.listeners.change({ target: mockField })
+    assert.equal(mockField.attrs['aria-invalid'], undefined)
+    assert.equal(env.formError.hidden, true)
 
     // Timeout / AbortError -> shows timeout message
     mode = 'abort'
