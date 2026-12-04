@@ -116,6 +116,8 @@ describe('WCAG AA color contrast compliance', () => {
     assert.match(html, /id="name"[^>]*autocomplete="name"[^>]*maxlength="100"/)
     assert.match(html, /id="email"[^>]*autocomplete="email"[^>]*maxlength="200"/)
     assert.match(html, /<nav class="foot-links" aria-label="Footer">/)
+    assert.match(html, /#nav\s*\{[\s\S]*position:\s*fixed/)
+    assert.doesNotMatch(html, /(?:^|\n)\s*nav\s*\{[\s\S]*?position:\s*fixed/)
     assert.match(html, /id="form-success"[^>]*tabindex="-1"/)
   })
 })
