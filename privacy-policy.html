@@ -107,9 +107,23 @@
       padding: .55rem 1rem; border-radius: 8px; text-decoration: none; transition: top .15s;
     }
     .skip-link:focus { top: 1rem; }
+    main:focus { outline: none; }
     a:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 4px; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     @media (max-width: 600px) { .section { padding: 1.25rem 1.125rem; } }
+    @media print {
+      body { background: #fff; color: #111; }
+      .skip-link, nav { display: none !important; }
+      .page-header { padding: 1rem 0; border-bottom-color: #d4d4d8; }
+      .content-wrap { padding: 1.5rem 0; }
+      .section { background: #fff; border-color: #d4d4d8; break-inside: avoid; }
+      .section h2 { color: #111; border-bottom-color: #d4d4d8; }
+      .section p, .section ul li, .meta, .foot-copy, .foot-links a { color: #333; }
+      strong.label, .foot-logo { color: #111; }
+      .badge, .num, .section a { color: #166534; }
+      .badge, .num { background: #ecfdf5; }
+      footer { border-top-color: #d4d4d8; }
+    }
   </style>
 </head>
 <body>
@@ -120,7 +134,7 @@
     <a href="index.html" class="nav-back">← Back</a>
   </div>
 </nav>
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <div class="page-header">
   <span class="badge">Legal</span>
   <h1>Privacy Policy</h1>

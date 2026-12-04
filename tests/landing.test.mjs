@@ -41,12 +41,13 @@ describe('HTML structure, links, assets & security across all pages', () => {
       const html = fs.readFileSync(path.join(ROOT, page), 'utf-8')
       assert.match(html, /^<!DOCTYPE html>/i)
       assert.match(html, /<html lang="en">/)
-      assert.match(html, /<main id="main-content">/)
+      assert.match(html, /<main id="main-content" tabindex="-1">/)
       assert.match(html, /href="#main-content" class="skip-link"/)
       assert.match(html, /<nav[^>]*aria-label="Primary"/)
       assert.match(html, /<link rel="canonical" href="https:\/\/contoura\.app\//)
       assert.match(html, /:focus-visible/)
       assert.match(html, /prefers-reduced-motion:\s*reduce/)
+      assert.match(html, /@media print\s*\{/)
 
       // All target="_blank" anchors must enforce rel="noopener noreferrer"
       const blankLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) ?? []
@@ -104,10 +105,13 @@ describe('WCAG AA color contrast compliance', () => {
     }
   })
 
-  it('does not hide above-the-fold hero copy behind scroll-reveal opacity:0', () => {
+  it('does not hide above-the-fold hero copy behind scroll-reveal opacity:0 and keeps print readable', () => {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8')
     assert.match(html, /<div class="hero-copy">/)
     assert.doesNotMatch(html, /<div class="hero-copy reveal">/)
+    assert.match(html, /@media print[\s\S]*\.reveal\s*\{\s*opacity:\s*1\s*!important/)
+    assert.match(html, /stroke='%2394938a'/)
+    assert.match(html, /id="form-success"[^>]*tabindex="-1"/)
   })
 })
 
@@ -127,7 +131,7 @@ describe('index.html inline script behavior (form, honeypot, errors, fallback co
         return sel === '.btn-submit' ? btn : null
       },
     }
-    const success = { style: { display: 'none' } }
+    const success = { style: { display: 'none' }, focused: false, focus() { this.focused = true } }
     const formError = { textContent: '', hidden: true }
     const nav = { classes: new Set(), classList: { toggle(c, on) { on ? nav.classes.add(c) : nav.classes.delete(c) } } }
     const progress = { style: { width: '0%' } }
@@ -212,6 +216,7 @@ describe('index.html inline script behavior (form, honeypot, errors, fallback co
     assert.equal(fetchCalls, 0)
     assert.equal(env.form.style.display, 'none')
     assert.equal(env.success.style.display, 'block')
+    assert.equal(env.success.focused, true)
   })
 
   it('handles HTTP errors, AbortError timeouts, input reset, and successful submission with double-submit guard', async () => {
@@ -263,5 +268,6 @@ describe('index.html inline script behavior (form, honeypot, errors, fallback co
     await Promise.all([p1, p2])
     assert.equal(env.form.style.display, 'none')
     assert.equal(env.success.style.display, 'block')
+    assert.equal(env.success.focused, true)
   })
 })
