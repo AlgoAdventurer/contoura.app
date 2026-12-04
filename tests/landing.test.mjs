@@ -48,6 +48,7 @@ describe('HTML structure, links, assets & security across all pages', () => {
       assert.match(html, /:focus-visible/)
       assert.match(html, /prefers-reduced-motion:\s*reduce/)
       assert.match(html, /@media print\s*\{[\s\S]*:root\s*\{[\s\S]*--text:\s*#111111/)
+      assert.match(html, /\.foot-links a\s*\{[^}]*min-width:\s*32px;\s*min-height:\s*32px/)
 
       // All target="_blank" anchors must enforce rel="noopener noreferrer"
       const blankLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) ?? []
@@ -116,6 +117,7 @@ describe('WCAG AA color contrast compliance', () => {
     assert.match(html, /id="name"[^>]*autocomplete="name"[^>]*maxlength="100"/)
     assert.match(html, /id="email"[^>]*autocomplete="email"[^>]*maxlength="200"/)
     assert.match(html, /<nav class="foot-links" aria-label="Footer">/)
+    assert.match(html, /\.nav-link\s*\{[^}]*min-width:\s*32px;\s*min-height:\s*32px/)
     assert.match(html, /#nav\s*\{[\s\S]*position:\s*fixed/)
     assert.doesNotMatch(html, /(?:^|\n)\s*nav\s*\{[\s\S]*?position:\s*fixed/)
     assert.match(html, /id="form-success"[^>]*tabindex="-1"/)

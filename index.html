@@ -96,9 +96,9 @@
     .logo { font-size: 1.2rem; font-weight: 800; color: var(--text); letter-spacing: -.05em; }
     .logo span { color: var(--spark); }
     .nav-right { display: flex; align-items: center; gap: 1.5rem; }
-    .nav-links { display: none; gap: 1.5rem; }
+    .nav-links { display: none; gap: .75rem; align-items: center; }
     @media(min-width:760px){ .nav-links { display: flex; } }
-    .nav-link { font-size: .85rem; color: var(--muted); transition: color .18s; }
+    .nav-link { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 4px 8px; font-size: .85rem; color: var(--muted); transition: color .18s; }
     .nav-link:hover { color: var(--text); }
     .btn-nav {
       background: var(--spark); color: #0c0c0d;
@@ -321,9 +321,9 @@
     .f-consent { margin-bottom: .85rem; }
     .consent-label { display: flex; align-items: flex-start; gap: .6rem; cursor: pointer; }
     .consent-label input[type="checkbox"] {
-      appearance: none; -webkit-appearance: none; width: 16px; height: 16px; min-width: 16px;
+      appearance: none; -webkit-appearance: none; width: 20px; height: 20px; min-width: 20px;
       border: 1px solid var(--line-mid); border-radius: 4px; background: var(--raised);
-      margin-top: .2rem; cursor: pointer; transition: background .15s, border-color .15s;
+      margin-top: .1rem; cursor: pointer; transition: background .15s, border-color .15s;
     }
     .consent-label input[type="checkbox"]:checked {
       background: var(--spark); border-color: var(--spark);
@@ -367,8 +367,8 @@
     .foot-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; max-width: var(--maxw); margin: 0 auto; padding: 0 1.5rem; }
     .foot-logo { font-size: 1rem; font-weight: 800; color: var(--text); letter-spacing: -.05em; }
     .foot-logo span { color: var(--spark); }
-    .foot-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .foot-links a { font-size: .8rem; color: var(--muted); transition: color .15s; }
+    .foot-links { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: center; }
+    .foot-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 4px 6px; font-size: .8rem; color: var(--muted); transition: color .15s; }
     .foot-links a:hover { color: var(--text); }
     .foot-copy { font-size: .76rem; color: var(--dim); width: 100%; }
 
