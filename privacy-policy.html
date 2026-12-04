@@ -23,7 +23,7 @@
       --card:   rgba(240,239,233,0.04);
       --radius: 12px;
     }
-    html { font-size: 16px; scroll-behavior: smooth; }
+    html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--ink); color: var(--text);
@@ -109,7 +109,7 @@
     .skip-link:focus { top: 1rem; }
     main:focus { outline: none; }
     a:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 4px; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .skip-link { transition: none; } }
     @media (max-width: 600px) { .section { padding: 1.25rem 1.125rem; } }
     @media print {
       :root {

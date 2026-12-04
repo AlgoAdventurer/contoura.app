@@ -46,7 +46,8 @@ describe('HTML structure, links, assets & security across all pages', () => {
       assert.match(html, /<nav[^>]*aria-label="Primary"/)
       assert.match(html, /<link rel="canonical" href="https:\/\/contoura\.app\//)
       assert.match(html, /:focus-visible/)
-      assert.match(html, /prefers-reduced-motion:\s*reduce/)
+      assert.match(html, /scroll-padding-top:\s*76px/)
+      assert.match(html, /prefers-reduced-motion:\s*reduce[\s\S]*\.skip-link\s*\{\s*transition:\s*none;\s*\}/)
       assert.match(html, /@media print\s*\{[\s\S]*:root\s*\{[\s\S]*--text:\s*#111111/)
       assert.match(html, /\.foot-links a\s*\{[^}]*min-width:\s*32px;\s*min-height:\s*32px/)
 
