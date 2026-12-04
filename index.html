@@ -394,7 +394,7 @@
       transition: top .15s;
     }
     .skip-link:focus { top: 1rem; }
-    main:focus { outline: none; }
+    main:focus, #form-success:focus { outline: none; }
     a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 4px; }
     /* ─── Scroll reveal ────────────────────────────────────────────── */
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
@@ -407,10 +407,10 @@
     }
     @media print {
       body { background: #fff; color: #111; }
-      h1, h2, h3, .lead-em, .strip-num, .foot-logo { color: #111; }
+      h1, h2, h3, summary, .lead-em, .strip-num, .foot-logo { color: #111; }
       p, .hero-sub, .feature-desc, .flist .row span, .ai-head p, .beta-wrap p, .waitlist-left > p, .proof-text, .faq-item .faq-body p, .strip-lbl, .foot-copy, .hero-note, .ai-disclaimer { color: #333; }
       .kicker, .badge, .ai-tag, .beta-label, .beta-stat-val, .hero h1 em, .strip-num em { color: #166534; }
-      .skip-link, .progress, nav, .hero-glow, .contour-bg, .hero-cta, #onboarding-form { display: none !important; }
+      .skip-link, .progress, nav, .hero-glow, .contour-bg, .hero-cta, .form-card { display: none !important; }
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
       .hero { padding: 1.5rem 0; }
       .section { padding: 1.5rem 0; }
@@ -768,11 +768,11 @@
             <div class="f-row">
               <div class="f-group">
                 <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Your Name" required />
+                <input type="text" id="name" name="name" placeholder="Your Name" autocomplete="name" maxlength="100" required />
               </div>
               <div class="f-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="200" required />
               </div>
             </div>
             <div class="f-row">
@@ -855,7 +855,7 @@
 <footer>
   <div class="foot-inner">
     <a href="#top" class="foot-logo">Contoura<span>.</span></a>
-    <div class="foot-links">
+    <nav class="foot-links" aria-label="Footer">
       <a href="#features">Features</a>
       <a href="#ai">AI</a>
       <a href="#waitlist">Early Access</a>
@@ -863,7 +863,7 @@
       <a href="mailto:hello@contoura.app">Contact</a>
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="terms-of-service.html">Terms of Service</a>
-    </div>
+    </nav>
     <p class="foot-copy">© 2026 Contoura · Janis Kuhn</p>
   </div>
 </footer>
