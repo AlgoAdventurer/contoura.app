@@ -23,7 +23,7 @@
       --card:   rgba(240,239,233,0.04);
       --radius: 12px;
     }
-    html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 76px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--ink); color: var(--text);
@@ -132,6 +132,10 @@
       .badge, .num, .section a { color: #166534; }
       .badge, .num { background: #ecfdf5; }
       footer { border-top-color: #d4d4d8; }
+    }
+    @media (forced-colors: active) {
+      .foot-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+      .skip-link, .badge, .num { border: 1px solid CanvasText; }
     }
   </style>
 </head>

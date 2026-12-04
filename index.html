@@ -307,7 +307,7 @@
     .f-group input, .f-group select {
       width: 100%; padding: .68rem .85rem; background: var(--raised);
       border: 1px solid var(--line-mid); border-radius: var(--r-sm); color: var(--text);
-      font-size: 16px; font-family: inherit; outline: none;
+      font-size: 1rem; font-family: inherit; outline: none;
       transition: border-color .18s, box-shadow .18s; -webkit-appearance: none; appearance: none;
     }
     .f-group select {
@@ -434,6 +434,18 @@
       .frame, .panel, .ai-card, .more-card, .beta-wrap, .beta-stat, .faq-item, .form-card { background: #fff; border-color: #d4d4d8; box-shadow: none; break-inside: avoid; }
       .ai { background: #fff; }
       .ai::before { display: none; }
+    }
+    @media (forced-colors: active) {
+      .consent-label input[type="checkbox"],
+      .f-group select {
+        appearance: auto;
+        -webkit-appearance: auto;
+        background-image: none;
+      }
+      svg[stroke="#6ee57a"], svg [stroke="#6ee57a"], .more-ico svg { stroke: CanvasText; }
+      svg[fill="#6ee57a"], svg [fill="#6ee57a"] { fill: CanvasText; }
+      .btn-primary, .btn-nav, .btn-submit, .skip-link { border: 1px solid ButtonText; }
+      .badge, .beta-label, .form-card, .faq-item { border: 1px solid CanvasText; }
     }
   </style>
 </head>

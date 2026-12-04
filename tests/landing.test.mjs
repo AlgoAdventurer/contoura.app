@@ -49,6 +49,8 @@ describe('HTML structure, links, assets & security across all pages', () => {
       assert.match(html, /scroll-padding-top:\s*76px/)
       assert.match(html, /prefers-reduced-motion:\s*reduce[\s\S]*\.skip-link\s*\{\s*transition:\s*none;\s*\}/)
       assert.match(html, /@media print\s*\{[\s\S]*:root\s*\{[\s\S]*--text:\s*#111111/)
+      assert.match(html, /@media\s*\(forced-colors:\s*active\)/)
+      assert.doesNotMatch(html, /html\s*\{[^}]*font-size:\s*16px/)
       assert.match(html, /\.foot-links a\s*\{[^}]*min-width:\s*32px;\s*min-height:\s*32px/)
 
       // All target="_blank" anchors must enforce rel="noopener noreferrer"
@@ -122,6 +124,8 @@ describe('WCAG AA color contrast compliance', () => {
     assert.match(html, /#nav\s*\{[\s\S]*position:\s*fixed/)
     assert.doesNotMatch(html, /(?:^|\n)\s*nav\s*\{[\s\S]*?position:\s*fixed/)
     assert.match(html, /id="form-success"[^>]*tabindex="-1"/)
+    assert.match(html, /@media\s*\(forced-colors:\s*active\)[\s\S]*\.consent-label input\[type="checkbox"\][\s\S]*appearance:\s*auto/)
+    assert.match(html, /@media\s*\(forced-colors:\s*active\)[\s\S]*\.more-ico svg\s*\{\s*stroke:\s*CanvasText;/)
   })
 })
 
