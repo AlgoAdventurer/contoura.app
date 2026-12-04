@@ -406,8 +406,23 @@
       html { scroll-behavior: auto; }
     }
     @media print {
+      :root {
+        --ink: #ffffff;
+        --surface: #ffffff;
+        --raised: #ffffff;
+        --hover: #f4f4f5;
+        --line: #d4d4d8;
+        --line-mid: #a1a1aa;
+        --text: #111111;
+        --text-2: #27272a;
+        --muted: #333333;
+        --dim: #444444;
+        --spark: #166534;
+        --spark-dim: #ecfdf5;
+        --spark-line: #86efac;
+      }
       body { background: #fff; color: #111; }
-      h1, h2, h3, summary, .lead-em, .strip-num, .foot-logo { color: #111; }
+      h1, h2, h3, summary, .faq-item summary, .problem-lead .lead-em, .lead-em, .strip-num, .foot-logo { color: #111; }
       p, .hero-sub, .feature-desc, .flist .row span, .ai-head p, .beta-wrap p, .waitlist-left > p, .proof-text, .faq-item .faq-body p, .strip-lbl, .foot-copy, .hero-note, .ai-disclaimer { color: #333; }
       .kicker, .badge, .ai-tag, .beta-label, .beta-stat-val, .hero h1 em, .strip-num em { color: #166534; }
       .skip-link, .progress, nav, .hero-glow, .contour-bg, .hero-cta, .form-card { display: none !important; }

@@ -47,7 +47,7 @@ describe('HTML structure, links, assets & security across all pages', () => {
       assert.match(html, /<link rel="canonical" href="https:\/\/contoura\.app\//)
       assert.match(html, /:focus-visible/)
       assert.match(html, /prefers-reduced-motion:\s*reduce/)
-      assert.match(html, /@media print\s*\{/)
+      assert.match(html, /@media print\s*\{[\s\S]*:root\s*\{[\s\S]*--text:\s*#111111/)
 
       // All target="_blank" anchors must enforce rel="noopener noreferrer"
       const blankLinks = html.match(/<a\b[^>]*target="_blank"[^>]*>/g) ?? []
