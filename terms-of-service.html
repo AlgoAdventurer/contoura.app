@@ -6,6 +6,7 @@
   <title>Terms of Service – Contoura</title>
   <meta name="description" content="Contoura Terms of Service for the early access waitlist." />
   <meta name="theme-color" content="#0c0c0d" />
+  <link rel="canonical" href="https://contoura.app/terms-of-service.html" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M23%209.2%20A%209%209%200%201%200%2023%2022.8'%20fill='none'%20stroke='%23f0efe9'%20stroke-width='4.4'%20stroke-linecap='round'/%3E%3Ccircle%20cx='26'%20cy='23.5'%20r='3.2'%20fill='%236ee57a'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,12 +18,12 @@
       --spark:  #6ee57a;
       --text:   #f0efe9;
       --text-2: #c8c7c0;
-      --muted:  #5e5d54;
+      --muted:  #94938a;
       --border: rgba(240,239,233,0.08);
       --card:   rgba(240,239,233,0.04);
       --radius: 12px;
     }
-    html { font-size: 16px; scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--ink); color: var(--text);
@@ -96,20 +97,57 @@
     }
     .foot-logo { font-size: 1rem; font-weight: 800; color: var(--text); letter-spacing: -.05em; text-decoration: none; }
     .foot-logo span { color: var(--spark); }
-    .foot-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .foot-links a { font-size: .78rem; color: var(--muted); text-decoration: none; transition: color .15s; }
+    .foot-links { display: flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: center; }
+    .foot-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 4px 6px; font-size: .78rem; color: var(--muted); text-decoration: none; transition: color .15s; }
     .foot-links a:hover, .foot-links a[aria-current="page"] { color: var(--text); }
     .foot-copy { font-size: .74rem; color: var(--muted); width: 100%; }
+    .skip-link {
+      position: fixed; left: 1rem; top: -100px; z-index: 200;
+      background: var(--spark); color: #0c0c0d; font-size: .85rem; font-weight: 700;
+      padding: .55rem 1rem; border-radius: 8px; text-decoration: none; transition: top .15s;
+    }
+    .skip-link:focus { top: 1rem; }
+    main:focus { outline: none; }
+    a:focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 4px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .skip-link { transition: none; } }
     @media (max-width: 600px) { .section { padding: 1.25rem 1.125rem; } }
+    @media print {
+      :root {
+        --ink: #ffffff;
+        --spark: #166534;
+        --text: #111111;
+        --text-2: #27272a;
+        --muted: #333333;
+        --border: #d4d4d8;
+        --card: #ffffff;
+      }
+      body { background: #fff; color: #111; }
+      .skip-link, nav { display: none !important; }
+      .page-header { padding: 1rem 0; border-bottom-color: #d4d4d8; }
+      .content-wrap { padding: 1.5rem 0; }
+      .section { background: #fff; border-color: #d4d4d8; break-inside: avoid; }
+      .section h2 { color: #111; border-bottom-color: #d4d4d8; }
+      .section p, .section ul li, .meta, .foot-copy, .foot-links a { color: #333; }
+      strong.label, .foot-logo { color: #111; }
+      .badge, .num, .section a { color: #166534; }
+      .badge, .num { background: #ecfdf5; }
+      footer { border-top-color: #d4d4d8; }
+    }
+    @media (forced-colors: active) {
+      .foot-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+      .skip-link, .badge, .num { border: 1px solid CanvasText; }
+    }
   </style>
 </head>
 <body>
-<nav>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<nav aria-label="Primary">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">Contoura<span>.</span></a>
     <a href="index.html" class="nav-back">← Back</a>
   </div>
 </nav>
+<main id="main-content" tabindex="-1">
 <div class="page-header">
   <span class="badge">Legal</span>
   <h1>Terms of Service</h1>
@@ -144,6 +182,7 @@
   </div>
 
 </div>
+</main>
 <footer>
   <div class="foot-inner">
     <a href="index.html" class="foot-logo">Contoura<span>.</span></a>
